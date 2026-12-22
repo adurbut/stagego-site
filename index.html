@@ -1,14 +1,465 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StageGo</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
-<body><main>
-<header><img src="icon.png" alt=""><div><h1>StageGo</h1><p class="muted" style="margin:4px 0 0">ניגון שירים להופעות חיות</p></div></header>
-<p>StageGo נבנתה לזמרים, שחקנים, מנחים ולהקות שמפעילים שירים בזמן הופעה. כל ההופעה ברשימה אחת: חיתוך, פיידים, קרוספייד, לופ, שליטה בשלט Bluetooth ומסך במה גדול שרואים מרחוק. בלי הרשמה, בלי פרסומות ובלי אינטרנט.</p>
-<div class="shots"><img src="shot-stage.jpg" alt="מסך הבמה בזמן נגינה"><img src="shot-editor.jpg" alt="עריכת שיר"></div>
-<nav><a href="support.html">תמיכה ויצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a></nav>
-<hr>
-<div class="en">
-<p>StageGo is a playback app for singers, actors, hosts and bands who play songs during a live show: trims, fades, crossfades, loops, Bluetooth remote control and a big stage screen. No sign-up, no ads, works offline.</p>
-<nav><a href="support.html#en">Support</a><a href="privacy.html#en">Privacy Policy</a></nav>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StageGo – כל המופע בכף היד</title>
+<meta name="claude:search" content="Marketing landing page for StageGo, an iPhone and iPad app that plays music during live shows. Hebrew page with an English switch, dark purple-to-black stage look, a code-animated performer pressing a small remote, four short animated scenes, feature cards and app screenshots.">
+<meta name="description" content="StageGo מפעילה את המוזיקה של ההופעה שלך משלט קטן. קרוספייד, השהיה מנמיכה, ניגון אוטומטי וסנכרון בין אייפון לאייפד, גם בלי אינטרנט.">
+<meta property="og:title" content="StageGo – כל המופע בכף היד">
+<meta property="og:description" content="Run your whole show from one tiny remote.">
+<meta property="og:image" content="shot-stage.jpg">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="icon.png">
+<style>
+body{margin:0;background:#0b0b10}
+.sg *,.sg *::before,.sg *::after{box-sizing:border-box}
+a{color:#ffd60a}a:hover{color:#ffe55c}
+.sg{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.sg[data-lang="he"] .en{display:none}
+.sg[data-lang="en"] .he{display:none}
+.glass{background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.1)}
+.btn{transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tog:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+@media (max-width: 980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width: 560px){.g4{grid-template-columns:minmax(0,1fr) !important}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(32px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@supports (animation-timeline: view()){.rise2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.fx{transform-box:fill-box;transform-origin:center}
+
+/* hero: 7s loop */
+.h-led{animation:hLed 7s infinite}
+@keyframes hLed{0%,12%{opacity:.3}14%,21%{opacity:1}25%,100%{opacity:.3}}
+.h-ring{opacity:0;animation:hRing 7s infinite}
+@keyframes hRing{0%,13%{opacity:0;transform:scale(.4)}15%{opacity:.9;transform:scale(.6)}27%,100%{opacity:0;transform:scale(2.6)}}
+.h-thumb{animation:hThumb 7s infinite}
+@keyframes hThumb{0%,12%{transform:translateY(0)}14%{transform:translateY(1.5px)}17%,100%{transform:translateY(0)}}
+.h-sig{stroke-dasharray:2 8;opacity:0;animation:hSig 7s infinite linear}
+@keyframes hSig{0%,15%{opacity:0;stroke-dashoffset:0}18%{opacity:1}29%{opacity:1;stroke-dashoffset:-60}33%,100%{opacity:0;stroke-dashoffset:-70}}
+.songA{animation:songA 7s infinite}
+@keyframes songA{0%,27%{opacity:1}33%,88%{opacity:0}94%,100%{opacity:1}}
+.songB{opacity:0;animation:songB 7s infinite}
+@keyframes songB{0%,27%{opacity:0}33%,88%{opacity:1}94%,100%{opacity:0}}
+.scr-flash{opacity:0;animation:scrFlash 7s infinite}
+@keyframes scrFlash{0%,28%{opacity:0}31%{opacity:.35}38%,100%{opacity:0}}
+.bar{animation:bar 1.1s ease-in-out infinite alternate}
+@keyframes bar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.wave{opacity:0;animation:wave 7s infinite}
+.w2{animation-delay:.35s}.w3{animation-delay:.7s}
+@keyframes wave{0%,31%{opacity:0;transform:scale(.7)}34%{opacity:.7}48%{opacity:0;transform:scale(1.9)}49%{opacity:0;transform:scale(.7)}52%{opacity:.7}66%{opacity:0;transform:scale(1.9)}67%{opacity:0;transform:scale(.7)}70%{opacity:.6}84%,100%{opacity:0;transform:scale(1.9)}}
+.fan{animation:bob 7s infinite ease-in-out}
+@keyframes bob{0%,35%{transform:translateY(0)}40%{transform:translateY(-5px)}46%{transform:translateY(0)}52%{transform:translateY(-5px)}58%{transform:translateY(0)}64%{transform:translateY(-4px)}70%,100%{transform:translateY(0)}}
+.hand{opacity:0;animation:hand 7s infinite}
+@keyframes hand{0%,37%{opacity:0}43%,78%{opacity:1}84%,100%{opacity:0}}
+.beam1{transform-box:fill-box;transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate}
+.beam2{transform-box:fill-box;transform-origin:50% 0;animation:sway 11s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.pool{animation:pool 7s infinite}
+@keyframes pool{0%,30%{opacity:.75}36%,85%{opacity:1}92%,100%{opacity:.75}}
+
+/* minis: 6s loop */
+.m-led1{animation:mLed1 6s infinite}
+@keyframes mLed1{0%,16%{opacity:.3}18%,24%{opacity:1}28%,100%{opacity:.3}}
+.xOut{animation:xOut 6s infinite}
+@keyframes xOut{0%,20%{transform:scaleX(1);opacity:1}55%,86%{transform:scaleX(.06);opacity:.35}96%,100%{transform:scaleX(1);opacity:1}}
+.xIn{animation:xIn 6s infinite}
+@keyframes xIn{0%,20%{transform:scaleX(.06);opacity:.35}55%,86%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(.06);opacity:.35}}
+.rowOut{animation:rowOut 6s infinite}
+@keyframes rowOut{0%,20%{opacity:1}55%,86%{opacity:.3}96%,100%{opacity:1}}
+.rowIn{animation:rowIn 6s infinite}
+@keyframes rowIn{0%,20%{opacity:.3}55%,86%{opacity:1}96%,100%{opacity:.3}}
+.m-led2{animation:mLed2 6s infinite}
+@keyframes mLed2{0%,13%{opacity:.3}15%,20%{opacity:1}23%,51%{opacity:.3}53%,58%{opacity:1}61%,100%{opacity:.3}}
+.bub{animation:bub 6s infinite}
+@keyframes bub{0%,15%{opacity:0;transform:scale(.6)}21%,51%{opacity:1;transform:scale(1)}57%,100%{opacity:0;transform:scale(.6)}}
+.duck{animation:duck 6s infinite}
+@keyframes duck{0%,15%{transform:scaleY(1)}22%,52%{transform:scaleY(.28)}60%,100%{transform:scaleY(1)}}
+.prog{transform-box:fill-box;transform-origin:100% 50%}
+.sg[data-lang="en"] .prog{transform-origin:0 50%}
+.p1{animation:p1 6s infinite linear}
+@keyframes p1{0%{transform:scaleX(.02)}60%,100%{transform:scaleX(1)}}
+.p2{transform:scaleX(.02);animation:p2 6s infinite linear}
+@keyframes p2{0%,63%{transform:scaleX(.02)}100%{transform:scaleX(.42)}}
+.done1{animation:done1 6s infinite}
+@keyframes done1{0%,60%{opacity:1}65%,100%{opacity:.35}}
+.next2{animation:next2 6s infinite}
+@keyframes next2{0%,60%{opacity:.35}65%,100%{opacity:1}}
+.go2{opacity:0;animation:go2 6s infinite}
+@keyframes go2{0%,61%{opacity:0;transform:scale(.4)}64%{opacity:1;transform:scale(1.25)}68%,100%{opacity:1;transform:scale(1)}}
+.dotR{animation:dotR 2s infinite linear}
+.dotL{animation:dotL 2s infinite linear}
+.d2{animation-delay:-.66s}.d3{animation-delay:-1.33s}
+@keyframes dotR{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(96px);opacity:0}}
+@keyframes dotL{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(-96px);opacity:0}}
+.syA{animation:syA 6s infinite}
+@keyframes syA{0%,45%{opacity:1}50%,95%{opacity:.25}100%{opacity:1}}
+.syB{animation:syB 6s infinite}
+@keyframes syB{0%,45%{opacity:.25}50%,95%{opacity:1}100%{opacity:.25}}
+
+@media (prefers-reduced-motion: reduce){.sg *{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="sg" id="sg" dir="rtl" lang="he" data-lang="he" style="position: relative; background: #0b0b10; color: #f5f5f7; min-height: 100%; overflow-x: hidden">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 1000px; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(191,90,242,.34) 0%, rgba(191,90,242,0) 70%), radial-gradient(ellipse 40% 30% at 50% 58%, rgba(255,214,10,.10) 0%, rgba(255,214,10,0) 70%), linear-gradient(180deg, #1d1440 0%, #160f30 32%, #0f0c1e 62%, #0b0b10 100%); pointer-events: none"></div>
+
+<!-- nav -->
+<header style="position: relative; max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="icon.png" alt="StageGo" style="width: 40px; height: 40px; border-radius: 10px; display: block">
+<span style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em">StageGo</span>
 </div>
-</main></body></html>
+<button class="tog glass" type="button" id="tog" style="min-height: 44px; padding: 0 18px; border-radius: 999px; color: #f5f5f7; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span class="he" lang="en">English</span><span class="en" lang="he">עברית</span></button>
+</header>
+
+<!-- hero -->
+<section style="position: relative; max-width: 1120px; margin: 0 auto; padding: 56px 24px 0; text-align: center">
+<h1 style="margin: 0 auto; max-width: 1040px; font-size: clamp(54px, 10vw, 128px); line-height: 0.98; font-weight: 800; letter-spacing: -0.04em"><span class="he"><span class="rise" style="display: inline-block">כל המופע</span> <span class="rise" style="display: inline-block; color: #ffd60a; animation-delay: 0.18s">בכף היד</span></span><span class="en"><span class="rise" style="display: inline-block">Run your whole show</span> <span class="rise" style="display: inline-block; color: #ffd60a; animation-delay: 0.18s">from one tiny remote</span></span></h1>
+<p class="rise" style="margin: 28px auto 0; max-width: 660px; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.5; color: rgba(255,255,255,.92); animation-delay: 0.34s"><span class="he">StageGo מפעילה את המוזיקה של ההופעה שלך. שלט קטן ביד, אייפד על המעמד, ואתה רק מופיע.</span><span class="en">StageGo plays the music for your show. A small remote in your hand, an iPad on the stand, and all you do is perform.</span></p>
+<div class="rise" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; animation-delay: 0.48s">
+<a class="btn" href="https://apps.apple.com/app/id6840628252" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #ffd60a; color: #0b0b10; font-size: 17px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span class="he">ניסיון חינם ב-App Store</span><span class="en">Free trial on the App Store</span></a>
+<a class="btn glass" href="#how" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; color: #f5f5f7; font-size: 17px; font-weight: 600; text-decoration: none"><span class="he">איך זה עובד</span><span class="en">How it works</span></a>
+</div>
+<p class="rise" style="margin: 22px 0 0; font-size: 15px; color: rgba(255,255,255,.78); animation-delay: 0.6s"><span class="he">אייפון ואייפד. בלי הרשמה, בלי פרסומות, גם בלי אינטרנט.</span><span class="en">iPhone and iPad. No sign-up, no ads, no internet needed.</span></p>
+
+<!-- hero illustration -->
+<div style="margin: 48px auto 0; max-width: 980px">
+<svg viewBox="0 0 960 540" role="img" data-aria="heroLabel" style="display: block; width: 100%; height: auto">
+<defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".34"></stop><stop offset="1" stop-color="#ffd60a" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="poolG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd60a" stop-opacity=".34"></stop><stop offset="1" stop-color="#ffd60a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34343f"></stop><stop offset="1" stop-color="#16161d"></stop></linearGradient>
+<radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a84ff" stop-opacity=".25"></stop><stop offset="1" stop-color="#0a84ff" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b24"></stop><stop offset="1" stop-color="#0e0e14"></stop></linearGradient>
+</defs>
+<!-- truss and lamps -->
+<rect x="200" y="30" width="560" height="6" rx="3" fill="#24242d"></rect>
+<polygon class="beam1" points="320,50 346,50 520,440 300,440" fill="url(#beam)"></polygon>
+<polygon class="beam2" points="604,50 630,50 600,440 380,440" fill="url(#beam)"></polygon>
+<rect x="318" y="34" width="30" height="20" rx="6" fill="#2e2e38"></rect>
+<rect x="602" y="34" width="30" height="20" rx="6" fill="#2e2e38"></rect>
+<circle cx="333" cy="52" r="5" fill="#fff6c8"></circle>
+<circle cx="617" cy="52" r="5" fill="#fff6c8"></circle>
+<!-- stage -->
+<ellipse cx="480" cy="440" rx="430" ry="34" fill="url(#floor)"></ellipse>
+<rect x="50" y="440" width="860" height="40" fill="#0f0f15"></rect>
+<ellipse class="pool" cx="440" cy="438" rx="150" ry="18" fill="url(#poolG)"></ellipse>
+<!-- speaker -->
+<circle class="wave fx" cx="160" cy="385" r="44" fill="none" stroke="#0a84ff" stroke-width="2.5"></circle>
+<circle class="wave w2 fx" cx="160" cy="385" r="44" fill="none" stroke="#0a84ff" stroke-width="2"></circle>
+<circle class="wave w3 fx" cx="160" cy="385" r="44" fill="none" stroke="#0a84ff" stroke-width="1.5"></circle>
+<rect x="118" y="298" width="84" height="138" rx="12" fill="#15151c" stroke="#34343f" stroke-width="2"></rect>
+<circle cx="160" cy="330" r="11" fill="#0d0d12" stroke="#3c3c47" stroke-width="2"></circle>
+<circle cx="160" cy="385" r="28" fill="#0d0d12" stroke="#3c3c47" stroke-width="2"></circle>
+<circle cx="160" cy="385" r="10" fill="#22222b"></circle>
+<!-- ipad on stand -->
+<ellipse cx="700" cy="350" rx="120" ry="90" fill="url(#glowB)"></ellipse>
+<line x1="700" y1="340" x2="700" y2="430" stroke="#3a3a45" stroke-width="4" stroke-linecap="round"></line>
+<line x1="700" y1="410" x2="670" y2="436" stroke="#3a3a45" stroke-width="4" stroke-linecap="round"></line>
+<line x1="700" y1="410" x2="730" y2="436" stroke="#3a3a45" stroke-width="4" stroke-linecap="round"></line>
+<rect x="630" y="246" width="140" height="98" rx="10" fill="#101016" stroke="#4a4a57" stroke-width="2.5"></rect>
+<rect x="637" y="253" width="126" height="84" rx="5" fill="#1a1a23"></rect>
+<g class="songA">
+<rect x="645" y="261" width="18" height="18" rx="4" fill="#64748b"></rect>
+<text class="he" x="755" y="274" direction="rtl" text-anchor="start" font-size="11" font-weight="700" fill="#ffffff">פתיח</text>
+<text class="en" x="669" y="274" text-anchor="start" font-size="11" font-weight="700" fill="#ffffff">Opening</text>
+</g>
+<g class="songB">
+<rect x="645" y="261" width="18" height="18" rx="4" fill="#ff9f0a"></rect>
+<text class="he" x="755" y="274" direction="rtl" text-anchor="start" font-size="11" font-weight="700" fill="#ffffff">כניסה לבמה</text>
+<text class="en" x="669" y="274" text-anchor="start" font-size="11" font-weight="700" fill="#ffffff">Walk-on</text>
+</g>
+<g fill="#30d158">
+<rect class="bar fx" x="646" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.1s"></rect>
+<rect class="bar fx" x="652.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.5s"></rect>
+<rect class="bar fx" x="659" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.3s"></rect>
+<rect class="bar fx" x="665.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.8s"></rect>
+<rect class="bar fx" x="672" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.2s"></rect>
+<rect class="bar fx" x="678.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.7s"></rect>
+<rect class="bar fx" x="685" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.4s"></rect>
+<rect class="bar fx" x="691.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.9s"></rect>
+<rect class="bar fx" x="698" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.15s"></rect>
+<rect class="bar fx" x="704.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.6s"></rect>
+<rect class="bar fx" x="711" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.35s"></rect>
+<rect class="bar fx" x="717.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.85s"></rect>
+<rect class="bar fx" x="724" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.25s"></rect>
+<rect class="bar fx" x="730.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.65s"></rect>
+<rect class="bar fx" x="737" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.45s"></rect>
+<rect class="bar fx" x="743.5" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.95s"></rect>
+<rect class="bar fx" x="750" y="298" width="3.5" height="28" rx="1.75" style="animation-delay: -0.05s"></rect>
+</g>
+<rect x="645" y="330" width="110" height="2" rx="1" fill="#3a3a46"></rect>
+<rect class="scr-flash" x="637" y="253" width="126" height="84" rx="5" fill="#ffd60a"></rect>
+<!-- signal from remote to ipad -->
+<path class="h-sig" d="M502 262 Q568 210 632 262" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round"></path>
+<!-- performer -->
+<path d="M424 246 C432 240 448 240 456 246 C458 262 455 285 452 300 C454 306 455 312 454 318 C456 350 454 400 452 428 L463 433 L444 433 L445 428 L441 336 L437 336 L434 428 L436 433 L417 433 L426 428 C424 400 422 350 426 318 C425 312 426 306 428 300 C425 285 422 262 424 246 Z" fill="url(#body)"></path>
+<path d="M436 231 L444 231 L444 244 L436 244 Z" fill="#20202a"></path>
+<ellipse cx="440" cy="221" rx="11.5" ry="14" fill="#262630"></ellipse>
+<path d="M428.5 219 C428 206 436 203 441 203 C448 203 453 208 452 218 C449 212 444 210 438 211 C434 212 430 215 428.5 219 Z" fill="#1a1a22"></path>
+<path d="M426 251 C418 275 417 298 421 318" fill="none" stroke="#22222b" stroke-width="7" stroke-linecap="round"></path>
+<path d="M455 251 C466 266 474 279 487 281" fill="none" stroke="#2a2a35" stroke-width="7" stroke-linecap="round"></path>
+<path d="M456 247 C458 262 455 285 452 300 C454 306 455 312 454 318 C456 350 454 400 452 428" fill="none" stroke="rgba(255,214,10,.45)" stroke-width="1.2" stroke-linecap="round"></path>
+<path d="M451 212 C453 218 452 226 447 232" fill="none" stroke="rgba(255,214,10,.45)" stroke-width="1.2" stroke-linecap="round"></path>
+<g class="h-thumb">
+<rect x="488" y="264" width="8" height="19" rx="4" fill="#3a3a46" stroke="rgba(255,255,255,.4)" stroke-width="1" transform="rotate(32 492 274)"></rect>
+<circle class="h-led" cx="495.5" cy="267" r="2.2" fill="#ffd60a"></circle>
+</g>
+<circle cx="489" cy="281.5" r="4.5" fill="#2a2a35"></circle>
+<circle class="h-ring fx" cx="495.5" cy="267" r="8" fill="none" stroke="#ffd60a" stroke-width="2"></circle>
+<!-- audience -->
+<g fill="#06060a" stroke="rgba(255,255,255,.07)" stroke-width="1">
+<g transform="translate(50 0)"><g class="fan" style="animation-delay: -0.2s"><circle cx="0" cy="492" r="19"></circle><path d="M-40 545 C-38 516 -22 510 0 510 C22 510 38 516 40 545 Z"></path></g></g>
+<g transform="translate(150 6)"><g class="fan" style="animation-delay: -0.5s"><path class="hand" d="M24 518 L34 470" stroke="#06060a" stroke-width="9" stroke-linecap="round"></path><circle cx="0" cy="492" r="18"></circle><path d="M-38 545 C-36 516 -20 510 0 510 C20 510 36 516 38 545 Z"></path></g></g>
+<g transform="translate(245 -2)"><g class="fan" style="animation-delay: -0.1s"><circle cx="0" cy="492" r="20"></circle><path d="M-42 548 C-40 516 -22 510 0 510 C22 510 40 516 42 548 Z"></path></g></g>
+<g transform="translate(345 8)"><g class="fan" style="animation-delay: -0.35s"><circle cx="0" cy="492" r="18"></circle><path d="M-38 545 C-36 516 -20 510 0 510 C20 510 36 516 38 545 Z"></path></g></g>
+<g transform="translate(445 0)"><g class="fan" style="animation-delay: -0.6s"><path class="hand" d="M-24 518 L-36 468" stroke="#06060a" stroke-width="9" stroke-linecap="round"></path><path class="hand" d="M24 518 L36 468" stroke="#06060a" stroke-width="9" stroke-linecap="round"></path><circle cx="0" cy="492" r="19"></circle><path d="M-40 545 C-38 516 -22 510 0 510 C22 510 38 516 40 545 Z"></path></g></g>
+<g transform="translate(545 6)"><g class="fan" style="animation-delay: -0.25s"><circle cx="0" cy="492" r="18"></circle><path d="M-38 545 C-36 516 -20 510 0 510 C20 510 36 516 38 545 Z"></path></g></g>
+<g transform="translate(640 -2)"><g class="fan" style="animation-delay: -0.45s"><circle cx="0" cy="492" r="20"></circle><path d="M-42 548 C-40 516 -22 510 0 510 C22 510 40 516 42 548 Z"></path></g></g>
+<g transform="translate(740 8)"><g class="fan" style="animation-delay: -0.15s"><path class="hand" d="M24 518 L32 470" stroke="#06060a" stroke-width="9" stroke-linecap="round"></path><circle cx="0" cy="492" r="18"></circle><path d="M-38 545 C-36 516 -20 510 0 510 C20 510 36 516 38 545 Z"></path></g></g>
+<g transform="translate(835 0)"><g class="fan" style="animation-delay: -0.55s"><circle cx="0" cy="492" r="19"></circle><path d="M-40 545 C-38 516 -22 510 0 510 C22 510 38 516 40 545 Z"></path></g></g>
+<g transform="translate(925 6)"><g class="fan" style="animation-delay: -0.3s"><circle cx="0" cy="492" r="18"></circle><path d="M-38 545 C-36 516 -20 510 0 510 C20 510 36 516 38 545 Z"></path></g></g>
+</g>
+</svg>
+</div>
+</section>
+
+<!-- four presses -->
+<section id="how" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0">
+<h2 class="rise2" style="margin: 0; text-align: center; font-size: clamp(40px, 6vw, 72px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em"><span class="he">ארבע לחיצות שמבינים מיד</span><span class="en">Four presses you get right away</span></h2>
+<div class="g4" style="margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<div class="glass" style="border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 320 200" role="img" data-aria="a1" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #101017">
+<g class="rowOut">
+<rect x="20" y="26" width="280" height="50" rx="12" fill="#1d1d27"></rect>
+<rect class="he" x="250" y="37" width="28" height="28" rx="7" fill="#64748b"></rect>
+<rect class="en" x="42" y="37" width="28" height="28" rx="7" fill="#64748b"></rect>
+<text class="he" x="238" y="56" direction="rtl" text-anchor="start" font-size="15" font-weight="700" fill="#fff">פתיח</text>
+<text class="en" x="82" y="56" text-anchor="start" font-size="15" font-weight="700" fill="#fff">Opening</text>
+</g>
+<rect class="xOut fx" x="40" y="84" width="240" height="6" rx="3" fill="#0a84ff"></rect>
+<g class="rowIn">
+<rect x="20" y="104" width="280" height="50" rx="12" fill="#1d1d27"></rect>
+<rect class="he" x="250" y="115" width="28" height="28" rx="7" fill="#ff9f0a"></rect>
+<rect class="en" x="42" y="115" width="28" height="28" rx="7" fill="#ff9f0a"></rect>
+<text class="he" x="238" y="134" direction="rtl" text-anchor="start" font-size="15" font-weight="700" fill="#fff">כניסה לבמה</text>
+<text class="en" x="82" y="134" text-anchor="start" font-size="15" font-weight="700" fill="#fff">Walk-on</text>
+</g>
+<rect class="xIn fx" x="40" y="162" width="240" height="6" rx="3" fill="#30d158"></rect>
+<g transform="translate(152 174)"><rect x="0" y="0" width="16" height="22" rx="6" fill="#2c2c36" stroke="rgba(255,255,255,.3)"></rect><circle class="m-led1" cx="8" cy="7" r="3" fill="#ffd60a"></circle></g>
+</svg>
+<div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3"><span class="he">לוחצים, והשיר הבא נכנס</span><span class="en">Press, and the next song comes in</span></h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">השיר הנוכחי נחלש והבא עולה בקרוספייד חלק.</span><span class="en">The current song fades out as the next one crossfades in.</span></p>
+</div>
+</div>
+
+<div class="glass" style="border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 320 200" role="img" data-aria="a2" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #101017">
+<g fill="#262631">
+<circle cx="64" cy="70" r="20"></circle>
+<path d="M26 150 C28 112 44 100 64 100 C84 100 100 112 102 150 Z"></path>
+</g>
+<path d="M88 86 L104 74" stroke="#4a4a57" stroke-width="4" stroke-linecap="round"></path>
+<rect x="100" y="62" width="14" height="18" rx="7" fill="#8e8e9a" transform="rotate(35 107 71)"></rect>
+<g class="bub fx">
+<rect x="124" y="26" width="84" height="40" rx="14" fill="#bf5af2"></rect>
+<path d="M132 62 L124 76 L144 64 Z" fill="#bf5af2"></path>
+<circle cx="150" cy="46" r="4" fill="#fff"></circle><circle cx="166" cy="46" r="4" fill="#fff"></circle><circle cx="182" cy="46" r="4" fill="#fff"></circle>
+</g>
+<g class="duck fx">
+<g fill="#30d158">
+<rect class="bar fx" x="132" y="104" width="6" height="56" rx="3" style="animation-delay: -0.2s"></rect>
+<rect class="bar fx" x="144" y="104" width="6" height="56" rx="3" style="animation-delay: -0.6s"></rect>
+<rect class="bar fx" x="156" y="104" width="6" height="56" rx="3" style="animation-delay: -0.4s"></rect>
+<rect class="bar fx" x="168" y="104" width="6" height="56" rx="3" style="animation-delay: -0.9s"></rect>
+<rect class="bar fx" x="180" y="104" width="6" height="56" rx="3" style="animation-delay: -0.1s"></rect>
+<rect class="bar fx" x="192" y="104" width="6" height="56" rx="3" style="animation-delay: -0.7s"></rect>
+<rect class="bar fx" x="204" y="104" width="6" height="56" rx="3" style="animation-delay: -0.3s"></rect>
+<rect class="bar fx" x="216" y="104" width="6" height="56" rx="3" style="animation-delay: -0.8s"></rect>
+<rect class="bar fx" x="228" y="104" width="6" height="56" rx="3" style="animation-delay: -0.5s"></rect>
+<rect class="bar fx" x="240" y="104" width="6" height="56" rx="3" style="animation-delay: -0.15s"></rect>
+<rect class="bar fx" x="252" y="104" width="6" height="56" rx="3" style="animation-delay: -0.65s"></rect>
+<rect class="bar fx" x="264" y="104" width="6" height="56" rx="3" style="animation-delay: -0.35s"></rect>
+<rect class="bar fx" x="276" y="104" width="6" height="56" rx="3" style="animation-delay: -0.85s"></rect>
+</g>
+</g>
+<g transform="translate(272 26)"><rect x="0" y="0" width="16" height="22" rx="6" fill="#2c2c36" stroke="rgba(255,255,255,.3)"></rect><circle class="m-led2" cx="8" cy="7" r="3" fill="#ffd60a"></circle></g>
+</svg>
+<div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3"><span class="he">לוחצים, ומדברים מעל המוזיקה</span><span class="en">Press, and talk over the music</span></h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">השהיה מנמיכה: המוזיקה יורדת כשמדברים, וחוזרת בלחיצה נוספת.</span><span class="en">Ducking pause: the music dips while you talk, and comes back with another press.</span></p>
+</div>
+</div>
+
+<div class="glass" style="border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 320 200" role="img" data-aria="a3" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #101017">
+<g class="done1">
+<rect x="20" y="30" width="280" height="62" rx="12" fill="#1d1d27"></rect>
+<rect class="he" x="250" y="40" width="28" height="28" rx="7" fill="#ff9f0a"></rect>
+<rect class="en" x="42" y="40" width="28" height="28" rx="7" fill="#ff9f0a"></rect>
+<text class="he" x="238" y="59" direction="rtl" text-anchor="start" font-size="15" font-weight="700" fill="#fff">כניסה לבמה</text>
+<text class="en" x="82" y="59" text-anchor="start" font-size="15" font-weight="700" fill="#fff">Walk-on</text>
+<rect x="42" y="77" width="236" height="5" rx="2.5" fill="#33333f"></rect>
+<rect class="prog p1" x="42" y="77" width="236" height="5" rx="2.5" fill="#ffd60a"></rect>
+</g>
+<g class="next2">
+<rect x="20" y="108" width="280" height="62" rx="12" fill="#1d1d27"></rect>
+<rect class="he" x="250" y="118" width="28" height="28" rx="7" fill="#ffd60a"></rect>
+<rect class="en" x="42" y="118" width="28" height="28" rx="7" fill="#ffd60a"></rect>
+<text class="he" x="238" y="137" direction="rtl" text-anchor="start" font-size="15" font-weight="700" fill="#fff">מחרוזת</text>
+<text class="en" x="82" y="137" text-anchor="start" font-size="15" font-weight="700" fill="#fff">Medley</text>
+<rect x="42" y="155" width="236" height="5" rx="2.5" fill="#33333f"></rect>
+<rect class="prog p2" x="42" y="155" width="236" height="5" rx="2.5" fill="#30d158"></rect>
+</g>
+<g class="he"><circle class="go2 fx" cx="56" cy="132" r="11" fill="#30d158"></circle></g>
+<g class="en"><circle class="go2 fx" cx="264" cy="132" r="11" fill="#30d158"></circle></g>
+</svg>
+<div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3"><span class="he">השיר נגמר, והבא מתחיל לבד</span><span class="en">A song ends, the next one starts by itself</span></h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">בלי מגע. אתם ממשיכים להופיע, המופע ממשיך לרוץ.</span><span class="en">No touch at all. You keep performing, the show keeps running.</span></p>
+</div>
+</div>
+
+<div class="glass" style="border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 320 200" role="img" data-aria="a4" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #101017">
+<rect x="30" y="36" width="58" height="108" rx="12" fill="#14141b" stroke="#4a4a57" stroke-width="2.5"></rect>
+<rect class="syA" x="38" y="58" width="42" height="14" rx="4" fill="#0a84ff"></rect>
+<rect class="syB" x="38" y="78" width="42" height="14" rx="4" fill="#0a84ff"></rect>
+<rect x="38" y="98" width="42" height="14" rx="4" fill="#2a2a35"></rect>
+<rect x="196" y="40" width="100" height="100" rx="10" fill="#14141b" stroke="#4a4a57" stroke-width="2.5"></rect>
+<rect class="syA" x="206" y="54" width="80" height="18" rx="5" fill="#0a84ff"></rect>
+<rect class="syB" x="206" y="78" width="80" height="18" rx="5" fill="#0a84ff"></rect>
+<rect x="206" y="102" width="80" height="18" rx="5" fill="#2a2a35"></rect>
+<circle class="dotR" cx="98" cy="80" r="4" fill="#30d158"></circle>
+<circle class="dotR d2" cx="98" cy="80" r="4" fill="#30d158"></circle>
+<circle class="dotR d3" cx="98" cy="80" r="4" fill="#30d158"></circle>
+<circle class="dotL" cx="186" cy="100" r="4" fill="#bf5af2"></circle>
+<circle class="dotL d2" cx="186" cy="100" r="4" fill="#bf5af2"></circle>
+<circle class="dotL d3" cx="186" cy="100" r="4" fill="#bf5af2"></circle>
+<g transform="translate(160 172)">
+<rect x="-70" y="-16" width="140" height="32" rx="16" fill="#1d1d27"></rect>
+<g transform="translate(-54 -8)" fill="none" stroke="#ff9f0a" stroke-width="1.8" stroke-linecap="round"><path d="M1 6 C6 1 14 1 19 6"></path><path d="M4.5 9.5 C8 6.5 12 6.5 15.5 9.5"></path><circle cx="10" cy="13" r="1" fill="#ff9f0a"></circle><path d="M2 1 L18 16"></path></g>
+<text class="he" x="12" y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">בלי אינטרנט</text>
+<text class="en" x="12" y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">No internet</text>
+</g>
+</svg>
+<div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3"><span class="he">אייפון ואייפד מסונכרנים</span><span class="en">iPhone and iPad in sync</span></h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">המכשירים מדברים ישירות זה עם זה, גם בלי אינטרנט.</span><span class="en">The devices talk to each other directly, even with no internet.</span></p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- features -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0">
+<h2 class="rise2" style="margin: 0; text-align: center; font-size: clamp(40px, 6vw, 72px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em"><span class="he">כל מה שמופע צריך</span><span class="en">Everything a show needs</span></h2>
+<div class="g4" style="margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255,214,10,.14); color: #ffd60a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">תוכניות ושירים</span><span class="en">Shows and songs</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">כל מופע ברשימה אחת, וההופעה הבאה מחכה במסך הראשי.</span><span class="en">Every show in one list, and your next gig waits on the main screen.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(10,132,255,.16); color: #0a84ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M7 12v-2M10 13V8M13 12V9M16 13V7"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">מסך במה גדול</span><span class="en">Big stage screen</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">שם השיר, הזמן שנשאר וצורת הגל, גדולים וברורים.</span><span class="en">Song name, time left and waveform, big and clear.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(48,209,88,.14); color: #30d158"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"></rect><circle cx="12" cy="8" r="2"></circle><path d="M12 13v4"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">שליטה מהשלט</span><span class="en">Remote control</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">הבא, קודם, עוצמה והשהיה, ואפשר לקבוע מה כל כפתור עושה.</span><span class="en">Next, previous, volume and pause, and you choose what each button does.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(191,90,242,.16); color: #bf5af2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M8.5 7.5L20 18M8.5 16.5L20 6"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">עריכת שיר מדויקת</span><span class="en">Precise song editing</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">חיתוך, פייד כניסה ויציאה, לופ, מהירות והמתנה לפני ניגון.</span><span class="en">Trim, fade in and out, loop, speed and a wait before playing.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(10,132,255,.16); color: #0a84ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6c7 0 11 12 18 12M3 18c7 0 11-12 18-12"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">קרוספייד ועוצמה</span><span class="en">Crossfade and volume</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">מעבר חלק בין שירים, ועוצמה עם הגברה עד 12dB.</span><span class="en">Smooth transitions between songs, and up to 12dB of boost.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255,214,10,.14); color: #ffd60a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect x="3" y="14" width="4" height="7" rx="1.5"></rect><rect x="17" y="14" width="4" height="7" rx="1.5"></rect></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">האזנה כמו במופע</span><span class="en">Hear it like the show</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">שומעים את השיר עם כל ההגדרות לפני שעולים לבמה.</span><span class="en">Hear each song with all its settings before you go on stage.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(48,209,88,.14); color: #30d158"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14.5-2M4 16a8 8 0 0 0 14.5 2"></path><path d="M20 3v5h-5M4 21v-5h5"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">סנכרון וגיבוי</span><span class="en">Sync and backup</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">בין אייפון לאייפד, וגיבוי ושחזור בקובץ אחד.</span><span class="en">Between iPhone and iPad, with backup and restore in one file.</span></p>
+</div>
+<div class="glass" style="border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(191,90,242,.16); color: #bf5af2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"></path><circle cx="12" cy="19" r="1"></circle><path d="M3 3l18 18"></path></svg></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><span class="he">בלי תלות באינטרנט</span><span class="en">No internet needed</span></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(235,235,245,.68)"><span class="he">עובדת עם מסך נעול, בלי הרשמה ובלי פרסומות. בעברית ובאנגלית.</span><span class="en">Works with the screen locked, no sign-up and no ads. In Hebrew and English.</span></p>
+</div>
+</div>
+</section>
+
+<!-- screenshots -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0; text-align: center">
+<h2 class="rise2" style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em"><span class="he">רואים מרחוק, שולטים בקלות</span><span class="en">Easy to see, easy to control</span></h2>
+<p style="margin: 16px auto 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: rgba(235,235,245,.7)"><span class="he">שם השיר והזמן שנשאר, גדולים מספיק כדי לקרוא מקצה הבמה.</span><span class="en">Song name and time left, big enough to read from across the stage.</span></p>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: center">
+<figure style="margin: 0; width: 280px; max-width: 100%">
+<div class="glass" style="padding: 10px; border-radius: 44px"><img src="shot-stage.jpg" loading="lazy" data-alt="shot1" style="display: block; width: 100%; height: auto; border-radius: 34px"></div>
+<figcaption style="margin-top: 16px; font-size: 16px; font-weight: 600; color: rgba(235,235,245,.8)"><span class="he">מסך הבמה</span><span class="en">Stage screen</span></figcaption>
+</figure>
+<figure style="margin: 0; width: 280px; max-width: 100%">
+<div class="glass" style="padding: 10px; border-radius: 44px"><img src="shot-editor.jpg" loading="lazy" data-alt="shot2" style="display: block; width: 100%; height: auto; border-radius: 34px"></div>
+<figcaption style="margin-top: 16px; font-size: 16px; font-weight: 600; color: rgba(235,235,245,.8)"><span class="he">עריכת שיר</span><span class="en">Song editor</span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- final cta -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0">
+<div class="glass" style="border-radius: 32px; padding: 64px 24px; text-align: center">
+<h2 class="rise2" style="margin: 0; font-size: clamp(42px, 6.4vw, 80px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em"><span class="he">תעלה לבמה. <span style="color: #ffd60a">השאר עושים לבד.</span></span><span class="en">Step on stage. <span style="color: #ffd60a">The rest runs itself.</span></span></h2>
+<div style="margin-top: 32px; display: flex; justify-content: center">
+<a class="btn" href="https://apps.apple.com/app/id6840628252" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #ffd60a; color: #0b0b10; font-size: 17px; font-weight: 700; text-decoration: none"><span class="he">ניסיון חינם ב-App Store</span><span class="en">Free trial on the App Store</span></a>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; color: rgba(235,235,245,.64)"><span class="he">נסה חינם, בלי הרשמה.</span><span class="en">Try it free, no sign-up.</span></p>
+</div>
+</section>
+
+<!-- footer -->
+<footer style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: center; font-size: 15px; color: rgba(235,235,245,.62)">
+<span>StageGo</span>
+<a href="https://adurbut.github.io/stagego-site/support.html" style="color: rgba(235,235,245,.82)"><span class="he">תמיכה</span><span class="en">Support</span></a>
+<a href="https://adurbut.github.io/stagego-site/privacy.html" style="color: rgba(235,235,245,.82)"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
+<a href="mailto:adirtal@gmail.com" style="color: rgba(235,235,245,.82)">adirtal@gmail.com</a>
+</footer>
+</div>
+<script>
+var I18N={
+ heroLabel:{he:'מופיע על במה לוחץ על שלט קטן, האייפד על המעמד מחליף שיר, הרמקול מנגן והקהל מגיב',en:'A performer on stage presses a small remote, the iPad on the stand switches songs, the speaker plays and the crowd reacts'},
+ a1:{he:'לחיצה בשלט: השיר הראשון נחלש והשני עולה',en:'A press on the remote: the first song fades out and the second fades in'},
+ a2:{he:'מדברים למיקרופון והמוזיקה יורדת, ואז חוזרת',en:'Talking into the mic dips the music, then it comes back'},
+ a3:{he:'פס ההתקדמות מגיע לסוף והשיר הבא מתחיל לבד',en:'The progress bar reaches the end and the next song starts by itself'},
+ a4:{he:'אייפון ואייפד מעבירים נתונים ביניהם בלי אינטרנט',en:'iPhone and iPad exchange data with no internet'},
+ shot1:{he:'צילום מסך: מסך הבמה של StageGo',en:'Screenshot: the StageGo stage screen'},
+ shot2:{he:'צילום מסך: עריכת שיר ב-StageGo',en:'Screenshot: editing a song in StageGo'}
+};
+var TITLES={he:'StageGo – כל המופע בכף היד',en:'StageGo – Run your whole show from one tiny remote'};
+var root=document.getElementById('sg');
+function setLang(l){
+ root.setAttribute('data-lang',l);root.setAttribute('lang',l);root.setAttribute('dir',l==='he'?'rtl':'ltr');
+ document.documentElement.lang=l;document.title=TITLES[l];
+ document.querySelectorAll('[data-aria]').forEach(function(e){e.setAttribute('aria-label',I18N[e.getAttribute('data-aria')][l])});
+ document.querySelectorAll('[data-alt]').forEach(function(e){e.setAttribute('alt',I18N[e.getAttribute('data-alt')][l])});
+}
+var lang=((navigator.language||'he').toLowerCase().indexOf('he')===0||/[#&]he\b/.test(location.hash))?'he':'en';
+if(/[#&]en\b/.test(location.hash))lang='en';
+document.getElementById('tog').addEventListener('click',function(){lang=lang==='he'?'en':'he';setLang(lang)});
+setLang(lang);
+</script>
+</body>
+</html>
